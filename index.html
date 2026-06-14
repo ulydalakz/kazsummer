@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Казахский на изи: Твой летний апгрейд</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding: 15px; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 500px; background: var(--card-bg); padding: 20px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        header { text-align: center; margin-bottom: 20px; }
+        .progress-bar { width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; margin-top: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.3s; }
+        .nav-days { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: #f1f5f9; padding: 10px; border-radius: 8px; }
+        .btn { background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+        .word-card { background: #f8fafc; border-left: 4px solid var(--primary); padding: 12px; margin-bottom: 12px; border-radius: 0 8px 8px 0; }
+        .word-kz { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
+        .grammar-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; margin: 20px 0; }
+        .quiz-option { display: block; width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #cbd5e1; border-radius: 6px; background: white; text-align: left; cursor: pointer; transition: 0.2s; }
+        .quiz-option:hover:not(:disabled) { background: #f1f5f9; }
+        .quiz-option.correct { background: #dcfce7; border-color: var(--success); color: #15803d; font-weight: bold; }
+        .quiz-option.wrong { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+        .feedback { font-weight: bold; margin-top: 10px; display: none; padding: 10px; border-radius: 6px; background: #f8fafc; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h2 style="font-size: 1.4rem;">🇰🇿 Казахский на изи</h2>
+        <p style="font-size: 0.9rem; color: #64748b;">75 дней марафона перед 7 классом</p>
+        <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+    </header>
+
+    <div class="nav-days">
+        <button class="btn" id="prevBtn" onclick="changeDay(-1)">← Назад</button>
+        <span id="dayTitle" style="font-weight: bold;">День 1/75</span>
+        <button class="btn" id="nextBtn" onclick="changeDay(1)">Вперед →</button>
+    </div>
+
+    <main id="content">
+        <!-- Сюда JavaScript подставит данные -->
+    </main>
+</div>
+
+<script>
+// ПОЛНАЯ БАЗА ДАННЫХ ДЛЯ ПЕРВОЙ НЕДЕЛИ (ДНИ 1-5)
+const programData = {
+    1: {
+        title: "День 1: Духовные ценности семьи",
+        level: "Легкий (Втягиваемся)",
+        words: [
+            { kz: "Құндылық", ru: "Ценность", ex: "Әр отбасының өз құндылықтары болады.", exRu: "У каждой семьи есть свои ценности." },
+            { kz: "Сыйластық", ru: "Взаимоуважение", ex: "Біздің үйімізде үлкендерге деген сыйластық жоғары.", exRu: "В нашем доме уважение к старшим на высоком уровне." },
+            { kz: "Тәрбие", ru: "Воспитание", ex: "Отбасылық тәрбие адамның мінезін қалыптастырады.", exRu: "Семейное воспитание формирует характер человека." },
+            { kz: "Ұрпақ", ru: "Поколение", ex: "Аға ұрпақ өз тәжірибесін жастарға бөліседі.", exRu: "Старшее поколение делится своим опытом с молодежью." },
+            { kz: "Дәстүр", ru: "Традиция", ex: "Біз отбасылық дәстүрлерді қатаң сақтаймыз.", exRu: "Мы строго соблюдаем семейные традиции." }
+        ],
+        grammar: "💡 <b>Лайфхак дня:</b> Повторяем личные местоимения (Жіктеу есімдіктері): <i>Мен (я), сен (ты), сіз (Вы), ол (он/она), біз (мы)</i>. Помни, что в 7 классе к ним цепляются сложные окончания, и форма меняется: например, <i>мен + барыс септік = маған</i> (мне), а не 'менге'!",
+        quiz: {
+            question: "Вставь пропущенное слово: '... ертең мектепке барамын' (Я завтра пойду в школу).",
+            options: ["Сен", "Мен", "Олар"],
+            correct: 1,
+            motivation: "Жарайсың! Отличный старт! 🚀 Первая капля в копилку твоего словарного запаса зафиксирована!"
+        }
+    },
+    2: {
+        title: "День 2: Обязанности и ответственность",
+        level: "Легкий (Втягиваемся)",
+        words: [
+            { kz: "Міндет", ru: "Обязанность / Долг", ex: "Үй шаруасына көмектесу — менің міндетім.", exRu: "Помогать по дому — это моя обязанность." },
+            { kz: "Жауапкершілік", ru: "Ответственность", ex: "Әр бала өз ісіне жауапкершілікпен қарауы керек.", exRu: "Каждый ребенок должен относиться к своим делам с ответственностью." },
+            { kz: "Қамқорлық", ru: "Забота", ex: "Ата-анам бізге үнемі қамқорлық көрсетеді.", exRu: "Родители постоянно проявляют к нам заботу." },
+            { kz: "Түсіністік", ru: "Понимание / Взаимопонимание", ex: "Отбасында өзара түсіністік болуы маңызды.", exRu: "В семье важно наличие взаимопонимания." },
+            { kz: "Татулық", ru: "Мир / Согласие", ex: "Біздің үйде әрдайым татулық орнаған.", exRu: "В нашем доме всегда царит согласие." }
+        ],
+        grammar: "💡 <b>Лайфхак дня:</b> Притяжательные местоимения (Тәуелдік есімдіктері): <i>менің (мой), сенің (твой), оның (его/ее)</i>. Они «требуют», чтобы у существительного на конце тоже появилось притяжательное окончание: <i>менің міндет<b>ім</b></i>, <i>сенің міндет<b>ің</b></i>.",
+        quiz: {
+            question: "Как правильно сказать на казахском 'Моя забота'?",
+            options: ["Менің қамқорлық", "Менің қамқорлығым", "Оның қамқорлығы"],
+            correct: 1,
+            motivation: "Керемет! 🌟 Окончания притяжательности — это база СОР-ов, ты справился отлично!"
+        }
+    },
+    3: {
+        title: "День 3: Связь поколений и корни",
+        level: "Легкий (Втягиваемся)",
+        words: [
+            { kz: "Шежіре", ru: "Родословная", ex: "Атам маған біздің отбасылық шежіремізді айтып берді.", exRu: "Дедушка рассказал мне нашу семейную родословную." },
+            { kz: "Ата-баба", ru: "Предки", ex: "Ата-бабаларымыз өз жерін қастерлеген.", exRu: "Наши предки почитали свою землю." },
+            { kz: "Өнеге", ru: "Пример / Назидание", ex: "Әкенің ісі — балаға өнеге.", exRu: "Поступки отца — пример для ребенка." },
+            { kz: "Парыз", ru: "Священный долг", ex: "Ата-ананы күту — перзенттік парыз.", exRu: "Заботиться о родителях — долг ребенка." },
+            { kz: "Жеті ата", ru: "Семь предков", ex: "Қазақ баласы өз жеті атасын білуі тиіс.", exRu: "Казахский ребенок должен знать свои семь предков." }
+        ],
+        grammar: "💡 <b>Лайфхак дня:</b> Указательные местоимения (Сілтеу есімдіктері): <i>бұл (это), осы (этот), сол (тот)</i>. В 7 классе они очень нужны для красивой связки мыслей в эссе. Например, фраза <i>«Сол себепті...»</i> переводится как «По этой причине...» и сразу поднимает оценку за грамотность.",
+        quiz: {
+            question: "Какое указательное местоимение переводится как 'этот / эта / это'?",
+            options: ["Сол", "Осы", "Анау"],
+            correct: 1,
+            motivation: "Жарайсың! 🎯 Теперь твои тексты на казахском станут более связными и взрослыми!"
+        }
+    },
+    4: {
+        title: "День 4: Качественные черты личности",
+        level: "Легкий (Втягиваемся)",
+        words: [
+            { kz: "Мейірімділік", ru: "Доброта / Милосердие", ex: "Оның жүрегі мейірімділікке толы.", exRu: "Его сердце полно доброты." },
+            { kz: "Еңбекқорлық", ru: "Трудолюбие", ex: "Еңбекқорлықтың арқасында ол үлкен табысқа жетті.", exRu: "Благодаря трудолюбию он добился большого успеха." },
+            { kz: "Әдептілік", ru: "Вежливость / Приличие", ex: "Әдептілік — адамның ең жақсы қасиеті.", exRu: "Вежливость — лучшее качество человека." },
+            { kz: "Адалдық", ru: "Честность / Верность", ex: "Достықта ең бастысы — адалдық.", exRu: "В дружбе самое главное — честность." },
+            { kz: "Кішіпейілділік", ru: "Скромность", ex: "Нағыз зиялы адамға кішіпейілділік тән.", exRu: "Настоящему интеллигентному человеку присуща скромность." }
+        ],
+        grammar: "💡 <b>Лайфхак дня:</b> Вопросительные местоимения (Сұрау есімдіктері): <i>кім? не? қандай? неліктен? (почему?)</i>. На уроках в 7 классе вопросы учителя усложняются. Вместо простого 'Бұл не?' тебя спросят: <i>«Кейіпкердің іс-әрекетіне қандай баға бересің?»</i> (Как ты оцениваешь поступок героя?).",
+        quiz: {
+            question: "Как переводится вопрос 'Неліктен ол келмеді?'",
+            options: ["Когда он пришел?", "Почему он не пришел?", "Какой он человек?"],
+            correct: 1,
+            motivation: "Тамаша! Ты отлично понимаешь смысловые вопросы. Это спасет тебя на любом аудировании (тыңдалым)!"
+        }
+    },
+    5: {
+        title: "День 5: Слова-связки для отличных оценок",
+        level: "Легкий (Итоги недели)",
+        words: [
+            { kz: "Сондықтан", ru: "Поэтому / Следовательно", ex: "Мен жақсы оқуым керек, сондықтан көп ізденемін.", exRu: "Я должен хорошо учиться, поэтому много ищу информацию." },
+            { kz: "Себебі", ru: "Потому что / Так как", ex: "Ол кешікті, себебі жолда кептеліс болды.", exRu: "Он опоздал, потому что на дороге были пробки." },
+            { kz: "Біріншіден", ru: "Во-первых", ex: "Біріншіден, бұл өте пайдалы жұмыс.", exRu: "Во-первых, это очень полезная работа." },
+            { kz: "Сонымен қатар", ru: "Кроме того / Вместе с тем", ex: "Ол спортпен шұғылданады, сонымен қатар кітап оқиды.", exRu: "Он занимается спортом, кроме того, читает книги." },
+            { kz: "Қорытындылай келе", ru: "В заключение / Подводя итоги", ex: "Қорытындылай келе, отбасы — ең басты байлық.", exRu: "В заключение, семья — это главное богатство." }
+        ],
+        grammar: "💡 <b>Лайфхак дня:</b> Отрицательные местоимения (Болымсыздық есімдіктері): <i>ешкім (никто), ештеңе (ничего), ешқашан (никогда)</i>. Важное правило казахского языка: если в предложении есть такое местоимение, глагол на конце тоже ОБЯЗАТЕЛЬНО должен стоять в отрицательной форме (с суффиксами <i>-ба/-бе, -ма/-ме</i>).",
+        quiz: {
+            question: "Какое предложение составлено грамматически верно?",
+            options: ["Мен ештеңе білемін", "Мен ештеңе білмеймін", "Мен ештеңе білдім"],
+            correct: 1,
+            motivation: "Абсолютно верно! Двойное отрицание — железное правило. Первая неделя марафона пройдена! Ты красавчик! 🥳"
+        }
+    }
+};
+
+let currentDay = parseInt(localStorage.getItem('currentKazakhDay')) || 1;
+
+function renderDay(day) {
+    const data = programData[day] || {
+        title: `День ${day}: Раздел готовится к открытию`,
+        level: "Продвинутый",
+        words: [{kz: "Жалғасы бар...", ru: "Продолжение следует...", ex: "Келесі күндер жақын арада ашылады.", exRu: "Следующие дни откроются совсем скоро."}],
+        grammar: "Контент следующих недель находится на стадии наполнения методистом согласно программе 'Көкжиек-Горизонт 2025'.",
+        quiz: { question: "Ждешь новые уроки?", options: ["Да!", "Очень!", "Алға!"], correct: 2, motivation: "Керемет! Твоя мотивация заряжает!" }
+    };
+
+    document.getElementById('dayTitle').innerText = `День ${day}/75`;
+    document.getElementById('prevBtn').disabled = day === 1;
+    document.getElementById('nextBtn').disabled = day === 75;
+    
+    const progressPercent = (day / 75) * 100;
+    document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+    let wordsHtml = `<h3 style="margin-bottom:15px; font-size:1.1rem; display:flex; justify-content:space-between; align-items:center;">
+        <span>🗣️ Слова дня</span> 
+        <span style="font-size:0.75rem; background:#dbeafe; color:#1e40af; padding:3px 8px; border-radius:12px;">${data.level}</span>
+    </h3>`;
+    
+    data.words.forEach(w => {
+        wordsHtml += `
+            <div class="word-card">
+                <div class="word-kz">${w.kz} <span style="color:#64748b; font-size:0.95rem; font-weight:normal;">— ${w.ru}</span></div>
+                <div style="font-size:0.9rem; margin-top:6px; color:#334155;"><b>Пример:</b> ${w.ex}</div>
+                <div style="font-size:0.85rem; color:#64748b; font-style: italic;">${w.exRu}</div>
+            </div>
+        `;
+    });
+
+    let grammarHtml = `
+        <div class="grammar-box">
+            <h3 style="font-size:1.05rem;">📝 Грамматика дня</h3>
+            <p style="margin-top:8px; font-size:0.95rem; line-height:1.4; color:#334155;">${data.grammar}</p>
+        </div>
+        <div style="margin-bottom:20px;">
+            <h4 style="margin-bottom:10px; font-size:1rem; color:#1e293b;">⚡ Интерактивный мини-тест:</h4>
+            <p style="font-size:0.95rem; margin-bottom:12px; color:#475569; line-height:1.4;">${data.quiz.question}</p>
+            ${data.quiz.options.map((opt, idx) => `
+                <button class="quiz-option" onclick="checkAnswer(this, ${idx}, ${data.quiz.correct}, '${data.quiz.motivation}')">${opt}</button>
+            `).join('')}
+            <div id="feedbackBox" class="feedback"></div>
+        </div>
+    `;
+
+    document.getElementById('content').innerHTML = `
+        <h3 style="font-size:1.2rem; margin-bottom:15px; color:#1e293b;">${data.title}</h3>
+        ${wordsHtml} ${grammarHtml}
+    `;
+}
+
+function checkAnswer(btn, clickedIdx, correctIdx, motivation) {
+    const options = document.querySelectorAll('.quiz-option');
+    options.forEach(opt => opt.disabled = true);
+    
+    const feedback = document.getElementById('feedbackBox');
+    feedback.style.display = "block";
+
+    if (clickedIdx === correctIdx) {
+        btn.classList.add('correct');
+        feedback.innerHTML = motivation;
+        feedback.style.color = "var(--success)";
+        feedback.style.borderLeft = "4px solid var(--success)";
+    } else {
+        btn.classList.add('wrong');
+        options[correctIdx].classList.add('correct');
+        feedback.innerHTML = "<b>Упс! Почти получилось.</b> Правильный вариант подсвечен зеленым. Запомни это правило, завтра будет новый шанс!";
+        feedback.style.color = "#ef4444";
+        feedback.style.borderLeft = "4px solid #ef4444";
+    }
+}
+
+function changeDay(step) {
+    currentDay += step;
+    if (currentDay < 1) currentDay = 1;
+    if (currentDay > 75) currentDay = 75;
+    
+    localStorage.setItem('currentKazakhDay', currentDay);
+    renderDay(currentDay);
+}
+
+// Запуск при загрузке
+renderDay(currentDay);
+</script>
+
+</body>
+</html>
